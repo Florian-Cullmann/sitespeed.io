@@ -171,6 +171,8 @@ These subsystems back a public contract, silently break measurements when wrong,
 
 ## HTML report notes
 
+- The Waterfall request counter shares `.pages-filter-count` with the Pages report. The Waterfall-specific slot keeps its width when the count is hidden so typing leaves the input and Regex pill in place.
+
 The report has accumulated several non-obvious behaviours that an agent should know before touching it.
 
 - **HAR is gzipped on disk by default.** When the report needs to inflate metrics into the HAR before handing it to waterfall-tools, sniff the gzip magic bytes (`0x1F 0x8B`) and inflate via `DecompressionStream` first. Parsing the raw gzipped bytes as UTF-8 + JSON silently fails — the surrounding `catch` passes the original bytes through, waterfall-tools' own loader inflates and renders, but the injected user-timing marks (`_firstVisualChange`, `_lastVisualChange`, `_visualComplete85`) never land. Symptom: "sometimes the visual-metric lines are missing while the user timings are fine." [#4758](https://github.com/sitespeedio/sitespeed.io/pull/4758).
