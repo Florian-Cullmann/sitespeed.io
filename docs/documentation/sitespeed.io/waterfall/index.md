@@ -67,7 +67,8 @@ Under the requests, the **Long Tasks** lane starts at First Contentful Paint. Gr
 
 * **Page metrics**, **User Timing marks & visual metrics** and **Long tasks** show or hide the lines and the long tasks lane.
 * **Connection view** shows one row for each network connection instead of one row for each request. Use it to see how many connections the page opened and how the requests shared them.
-* **Filter requests by URL** shows only the requests that contain the text you type. The counter shows how many requests match.
+* **Filter by URL** shows only the requests that contain the text you type. The counter shows how many requests match.
+* **Regex** makes the URL filter match a case-insensitive regular expression. For example, `\.js(\?|$)` finds JavaScript requests with or without query strings. If the pattern is invalid, the filter treats it as plain text.
 * **Zoom**: press the mouse button in the waterfall and drag to the left or right to zoom in on that time. On a touch screen, pinch. Click **Reset zoom** to see all the requests again.
 * **Download HAR** gives you the HAR file. You can open it in other tools, for example the Network panel in Chrome DevTools.
 * **Save image** saves the waterfall as a PNG.
